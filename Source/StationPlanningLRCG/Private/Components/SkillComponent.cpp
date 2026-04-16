@@ -1,7 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
-
-#include "Components/SkillComponent.h"
+﻿#include "Components/SkillComponent.h"
 #include "Skills/LRCGSkillBase.h"
 
 // Sets default values for this component's properties
