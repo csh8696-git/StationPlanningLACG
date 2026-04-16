@@ -15,27 +15,23 @@ public:
 	// Sets default values for this actor's properties
 	ALRCGSkillBase();
 
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
+	void ReduceCooldown(float Amount) { TargetEndTime -= Amount; }
 
-	virtual void Activate() {}
+	void DoActivate();
 
+public:
+	float GetRemainingTime() const { return FMath::Max(0.0f, TargetEndTime - GetWorld()->GetTimeSeconds()); }
+	bool IsReady() const { return GetRemainingTime() <= 0.0f; }
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
-	// 쿨타임 UI 업데이트용 함수
-	float GetCoolDownPercentage() const { return CurrentCoolTime / MaxCoolTime; }
-	// 쿨타임 UI 숫자 표기용 함수
-	float GetCurrentCoolTime() const { return CurrentCoolTime; }
-	// 사용 가능 여부 확인 함수
-	bool IsReady() const { return CurrentCoolTime <= 0.0f; }
+	virtual void OnActivate() {}
 
 protected:
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Skill")
 	float MaxCoolTime;
 
-	float CurrentCoolTime;
+	float TargetEndTime;
 };

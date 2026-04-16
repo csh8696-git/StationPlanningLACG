@@ -14,15 +14,6 @@ USkillComponent::USkillComponent()
 	// ...
 }
 
-void USkillComponent::InputSkill(int32 SlotIndex)
-{
-	if (EquippedSkills[SlotIndex] && EquippedSkills[SlotIndex]->IsReady())
-	{
-		EquippedSkills[SlotIndex]->Activate();
-	}
-}
-
-
 // Called when the game starts
 void USkillComponent::BeginPlay()
 {
@@ -41,3 +32,15 @@ void USkillComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActor
 	// ...
 }
 
+void USkillComponent::TryActivateSkill(int32 SlotIndex)
+{
+	if (ALRCGSkillBase* Skill = SkillSlots[SlotIndex])
+	{
+		if (Skill->IsReady())
+		{
+			Skill->DoActivate();
+			// 필요 시 UI 갱신을 위한 브로드캐스트
+			//OnSkillUsed.Broadcast(SlotIndex, Skill);
+		}
+	}
+}

@@ -18,8 +18,8 @@ public:
 	USkillComponent();
 	// 스킬 장착 함수
 	void EquipSkill(int32 SlotIndex, TSubclassOf<ALRCGSkillBase> NewSkillClass);
-	// 스킬 입력시 시도 함수
-	void InputSkill(int32 SlotIndex);
+	// 키 입력 시 스킬 활성화 시도 함수
+	void TryActivateSkill(int32 SlotIndex);
 
 protected:
 	// Called when the game starts
@@ -31,5 +31,7 @@ public:
 
 private:
 	UPROPERTY()
-	TArray<ALRCGSkillBase*> EquippedSkills;
+	TMap<ALRCGSkillBase*, FTimerHandle> EquippedSkills;
+
+	TMap<int32, ALRCGSkillBase*> SkillSlots;
 };
