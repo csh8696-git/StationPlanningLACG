@@ -19,6 +19,7 @@ public:
 
 public:
 	float GetRemainingTime() const { return FMath::Max(0.0f, TargetEndTime - GetWorld()->GetTimeSeconds()); }
+	float GetMaxCoolTime() const { return MaxCoolTime; }
 	bool IsReady() const { return GetRemainingTime() <= 0.0f; }
 
 protected:
