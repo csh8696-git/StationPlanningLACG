@@ -6,7 +6,7 @@ USkillComponent::USkillComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 
 	// ...
 }
@@ -16,17 +16,6 @@ void USkillComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// ...
-	
-}
-
-
-// Called every frame
-void USkillComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
 }
 
 void USkillComponent::TryActivateSkill(int32 SlotIndex)
@@ -38,6 +27,11 @@ void USkillComponent::TryActivateSkill(int32 SlotIndex)
 			Skill->DoActivate();
 			// 필요 시 UI 갱신을 위한 브로드캐스트
 			//OnSkillUsed.Broadcast(SlotIndex, Skill);
+		}
+		else
+		{
+			//스킬이 쿨타임이지만 스킬을 눌렀다는 강조 애니메이션 출력
+
 		}
 	}
 }
